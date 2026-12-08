@@ -1,0 +1,10 @@
+#Work in progress!!!!!
+Write-Output "Local Users:"
+Get-LocalUser | Where-Object { $_.Enabled -eq $true }
+Write-Output "AD Users:"
+Get-ADUser -Filter * | Select-Object Name, SamAccountName, Enabled
+Write-Output "Open Ports on this machine:"
+Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, @{Name="Process";Expression={(Get-Process -Id $_.OwningProcess).ProcessName}} | Sort-Object LocalPort
+
+
+
